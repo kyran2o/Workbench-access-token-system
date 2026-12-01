@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #000000;
+    color: #f5f5f5;
+    font-family: var(--font-sans);
+    min-height: 100%;
+  }
+}
+
+.pistachio-grid-base {
+  background-image:
+    linear-gradient(to right, rgba(190, 242, 100, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(190, 242, 100, 0.13) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.pistachio-grid-highlight {
+  background-image:
+    linear-gradient(to right, rgba(190, 242, 100, 0.48) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(190, 242, 100, 0.48) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(
+    240px circle at var(--pointer-x, -999px) var(--pointer-y, -999px),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    240px circle at var(--pointer-x, -999px) var(--pointer-y, -999px),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 100%
+  );
+}
+
+.pistachio-cursor-glow {
+  background: radial-gradient(
+    280px circle at var(--pointer-x, -999px) var(--pointer-y, -999px),
+    rgba(190, 242, 100, 0.18) 0%,
+    rgba(190, 242, 100, 0.06) 45%,
+    transparent 75%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pistachio-grid-highlight,
+  .pistachio-cursor-glow {
+    display: none;
+  }
+}
+
+.no-copy-surface,
+.no-copy-surface * {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
+}

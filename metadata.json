@@ -1,0 +1,6 @@
+{
+  "name": "Workbench Access Token Sharing System",
+  "description": "Two-column access code and message sharing system with immutable recipient view.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
